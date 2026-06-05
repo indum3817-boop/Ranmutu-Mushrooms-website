@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranmuthu Mushrooms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           PREMIUM LUXURY DARK THEME STYLES (සියලුම ඩිසයින් මෙතැන ඇත)
+           ========================================================================== */
+        :root {
+            --bg-primary: #0a0b0d;
+            --bg-secondary: #12141c;
+            --accent-gold: #d4af37;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --card-glow: rgba(212, 175, 55, 0.08);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Language Toggle Button Style */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--accent-gold), #aa841a);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .lang-switch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Header / Logo Styling */
+        header {
+            padding: 60px 20px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(18,20,28,0.8), transparent);
+        }
+
+        /* Logo Transformation: Converts black to white and erases white background */
+        .logo-container img {
+            max-width: 240px;
+            height: auto;
+            filter: invert(1) brightness(2) contrast(1.2);
+            mix-blend-mode: screen;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 3.5rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+            display: block;
+            font-size: 4rem;
+            margin-top: 10px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* SLGAP Certification Badge Section */
+        .cert-section {
+            background: var(--bg-secondary);
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 35px;
+            border-radius: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .cert-images {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .cert-badge {
+            width: 110px;
+            height: auto;
+            border-radius: 12px;
+            background: #fff;
+            padding: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cert-qr {
+            width: 110px;
+            height: auto;
+            border-radius: 12px;
+            background: #fff;
+            padding: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cert-text {
+            flex-grow: 1;
+        }
+
+        .cert-text h3 {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .cert-text p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .gap-number {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 5px;
+        }
+
+        /* Informational Disclaimer Styles */
+        .notice-box {
+            max-width: 850px;
+            margin: 50px auto 20px;
+            background: rgba(212, 175, 55, 0.03);
+            border-left: 4px solid var(--accent-gold);
+            padding: 22px;
+            border-radius: 0 20px 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            border-right: 1px solid rgba(212, 175, 55, 0.05);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .notice-box p {
+            font-weight: 500;
+            color: #e5e7eb;
+            font-size: 1.05rem;
+        }
+
+        /* Mushroom Showcase Grid */
+        .showcase-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Abhaya Libre', serif;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            color: var(--text-light);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin: 18px auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        /* Luxury Glassmorphism Cards */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px var(--card-glow);
+        }
+
+        /* Image Placeholder Area with Luxury UI Effect */
+        .image-placeholder {
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(135deg, #161924, #0f1118);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            gap: 10px;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 1.75rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Footer & Contact Section */
+        footer {
+            background: #050608;
+            padding: 80px 20px 40px;
+            margin-top: 100px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+
+        .contact-info h2 {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 2.4rem;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .contact-details p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .contact-details span {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: block;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .footer-credit {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.25);
+            margin-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 25px;
+        }
+
+        /* Responsive Design Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h1 span { font-size: 2.8rem; }
+            .cert-section { flex-direction: column; text-align: center; padding: 25px; gap: 20px; }
+            .cert-images { justify-content: center; }
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        /* Language visibility handling */
+        .lang-si { display: none; }
+    </style>
+</head>
+<body>
+
+    <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">සිංහල</button>
+
+    <header>
+        <div class="logo-container">
+            <img src="Screenshot 2026-06-04 230201.png" alt="Ranmuthu Mushrooms Logo">
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="lang-en">Welcome to <span>Ranmuthu Mushrooms</span></h1>
+        <h1 class="lang-si"><span>රන්මුතු හතු</span> ව්‍යාපාරය වෙත සාදරයෙන් පිළිගනිමු</h1>
+        
+        <p class="lang-en">We are dedicated to introducing high-quality, organically grown mushroom varieties to you. Our focus is to share knowledge about premium cultivation practices and premium-grade mushroom types under superior standards.</p>
+        <p class="lang-si">උසස්ම ප්‍රමිතියෙන් සහ ඉහළ ගුණාත්මකභාවයකින් යුතුව වගා කරන ලද හතු වර්ග පිළිබඳව ඔබව දැනුවත් කිරීම අපගේ ප්‍රධාන අරමුණයි. වගා කිරීමේදී අප භාවිත කරන ඉහළ තාක්ෂණික සහ ස්වභාවික ක්‍රමවේද මෙහිදී අධ්‍යයනය කළ හැකිය.</p>
+    </section>
+
+    <section class="cert-section">
+        <div class="cert-images">
+            <img src="slgap-logo.jpg" alt="SLGAP Certification" class="cert-badge">
+            <img src="code_202606051938158.png" alt="SLGAP QR Code" class="cert-qr">
+        </div>
+        <div class="cert-text">
+            <h3 class="lang-en">Certified Quality – SLGAP</h3>
+            <h3 class="lang-si">ශ්‍රී ලංකා යහපත් කෘෂිකාර්මික පිළිවෙත් (SLGAP) සහතිකය</h3>
+            
+            <p class="lang-en">Our production process aligns strictly with the standards of the Department of Agriculture, Sri Lanka, ensuring toxic-free, safe, and clean food.</p>
+            <p class="lang-si">අපගේ නිෂ්පාදන ක්‍රියාවලිය ශ්‍රී ලංකා කෘෂිකර්ම දෙපාර්තමේන්තුවේ ප්‍රමිතීන්ට අනුකූල වන අතර, වස විසෙන් තොර පිරිසිදු ආහාරයක් ඔබට ලබා දීමට අපි බැඳී සිටිමු.</p>
+            
+            <div class="gap-number">GAP No: 2511523M1400038</div>
+        </div>
+    </section>
+
+    <div class="notice-box">
+        <p class="lang-en">⚠️ Please Note: This website functions solely as an informational platform. Direct e-commerce sales are not conducted online. For any inquiries, feel free to contact us below.</p>
+        <p class="lang-si">⚠️ කරුණාවෙන් සලකන්න: මෙම වෙබ් අඩවිය මගින් සිදු කරනුයේ ඔබව දැනුවත් කිරීම පමණි. වෙබ් අඩවිය හරහා සෘජුවම හතු විකිණීම සිදු නොකෙරේ. වැඩි විස්තර සඳහා පහත අංක අමතන්න.</p>
+    </div>
+
+    <section class="showcase-container">
+        <h2 class="section-title lang-en">Our Premium Varieties</h2>
+        <h2 class="section-title lang-si">අපගේ ප්‍රධාන හතු වර්ග</h2>
+
+        <div class="grid">
+            <div class="card">
+                <div class="image-placeholder">
+                    <img src="b.png" alt="">
+                    <span>[ Add American Oyster Photo ]</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="lang-en">American Oyster Mushroom</h3>
+                    <h3 class="lang-si">ඇමරිකන් ඔයිස්ටර් හතු</h3>
+                    
+                    <p class="lang-en">Highly popular for its delicate texture and subtle savory flavor. Rich in essential nutrients and ideal for gourmet dishes.</p>
+                    <p class="lang-si">ඉතා ජනප්‍රිය මෙන්ම මෘදු රසයකින් යුත් හතු වර්ගයකි. ශරීරයට අවශ්‍ය පෝෂ්‍ය පදාර්ථ රැසකින් සමන්විත වන අතර විවිධ ප්‍රණීත ආහාර රැසක් සකස් කරගත හැක.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-placeholder">
+                    <img src="a.png" alt="">
+                    <span>[ Add Bhutan Mushroom Photo ]</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="lang-en">Bhutan Mushroom</h3>
+                    <h3 class="lang-si">භූතාන් හතු</h3>
+                    
+                    <p class="lang-en">Known for its firm texture and adaptability to various local climates. It offers exceptional protein levels and vital immunity support.</p>
+                    <p class="lang-si">දේශගුණයට ඔරොත්තු දෙන පරිදි වගා කළ හැකි ශක්තිමත් ව්‍යුහයක් සහිත හතු වර්ගයකි. ප්‍රෝටීන් බහුල වන අතර ප්‍රතිශක්තිකරණය ඉහළ නැංවීමට උදවු වේ.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-placeholder">
+                    <img src="BaUQOJA4646dc0a577272_1684914341.webp" alt="">
+                    <span>[ Add Abaloni Mushroom Photo ]</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="lang-en">Abaloni Mushroom</h3>
+                    <h3 class="lang-si">ඇබලෝනි හතු</h3>
+                    
+                    <p class="lang-en">A premium variety distinct for its meaty structure and deep, rich aroma. Extensively praised for its distinct health and therapeutic benefits.</p>
+                    <p class="lang-si">මස් වැනි ඝන ව්‍යුහයක් සහ ආකර්ෂණීය සුවඳක් ඇති ඉහළ වටිනාකමකින් යුතු හතු වර්ගයකි. සෞඛ්‍යමය ප්‍රතිලාභ රැසක් අඩංගු විශේෂ ප්‍රභේදයකි.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="contact-info">
+            <h2 class="lang-en">Get In Touch With Us</h2>
+            <h2 class="lang-si">අප හා සම්බන්ධ වන්න</h2>
+            
+            <div class="contact-details">
+                <p>📞 071-2241258/077-8521131<span>Main Contact Number</span></p>
+                <p>📧 ------<span>Email Address</span></p>
+                <p>📍 Kamburupitiya,Mathara,Sri Lanka<span>Location</span></p>
+            </div>
+        </div>
+        <div class="footer-credit">
+            <p>&copy; 2026 Ranmuthu Mushrooms. Designed for Information & Exhibition Purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            const enElements = document.querySelectorAll('.lang-en');
+            const siElements = document.querySelectorAll('.lang-si');
+            const btn = document.getElementById('langBtn');
+
+            if (currentLang === 'en') {
+                enElements.forEach(el => el.style.display = 'none');
+                siElements.forEach(el => el.style.display = 'block');
+                btn.innerText = 'English';
+                currentLang = 'si';
+            } else {
+                enElements.forEach(el => el.style.display = 'block');
+                siElements.forEach(el => el.style.display = 'none');
+                btn.innerText = 'සිංහල';
+                currentLang = 'en';
+            }
+        }
+    </script>
+</body>
+</html>
